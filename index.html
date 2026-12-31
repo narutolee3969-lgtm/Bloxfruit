@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OreBlox 3D - Steve Starter</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-root"></div>
+
+  <!-- Left HUD -->
+  <div id="hud-left">
+    <div class="hud-btn-grid">
+      <button id="btn-stats" class="hud-btn" data-ui-btn>Stats</button>
+      <button id="btn-items" class="hud-btn" data-ui-btn>Items</button>
+      <button id="btn-close-panel" class="hud-btn" data-ui-btn>Close</button>
+      <button id="btn-shop" class="hud-btn" data-ui-btn>Shop</button>
+    </div>
+
+    <div id="money-text">$0</div>
+    <div id="level-text">Lv. 1</div>
+    <div class="bar-wrap"><div id="xp-bar" class="bar-fill xp"></div></div>
+
+    <div class="stat-bar-box">
+      <div class="bar-wrap tall"><div id="hp-bar" class="bar-fill hp"></div></div>
+      <span id="hp-text">Health 100/100</span>
+    </div>
+
+    <div class="stat-bar-box">
+      <div class="bar-wrap tall"><div id="en-bar" class="bar-fill en"></div></div>
+      <span id="en-text">Energy 100/100</span>
+    </div>
+  </div>
+
+  <!-- Joystick -->
+  <div id="joystick-base" data-ui-btn>
+    <div id="joystick-knob"></div>
+  </div>
+
+  <!-- Right Action Buttons (Walk & Dash only unlocked) -->
+  <div id="abilities-right">
+    <button class="ab-btn locked" data-ability="instinct" data-ui-btn>Instinct</button>
+    <button class="ab-btn locked" data-ability="aura" data-ui-btn>Aura</button>
+    <button class="ab-btn locked" data-ability="race" data-ui-btn>Race Skill</button>
+    <button id="btn-walk" class="ab-btn unlocked active" data-ability="walk" data-ui-btn>Walk</button>
+    <button class="ab-btn locked" data-ability="flash" data-ui-btn>Flash Step</button>
+    <button id="btn-dash" class="ab-btn unlocked" data-ability="dash" data-ui-btn>Dash</button>
+  </div>
+
+  <!-- Stats Modal -->
+  <div id="modal-stats" class="modal hidden" data-ui-btn>
+    <div class="modal-header">
+      <span>Stats</span>
+      <span id="stat-points">Points: 0</span>
+    </div>
+    <div id="stats-list"></div>
+  </div>
+
+  <!-- Empty Shop Modal -->
+  <div id="modal-shop" class="modal hidden" data-ui-btn>
+    <div class="modal-header"><span>Shop</span></div>
+    <div class="empty-msg">Shop is empty.</div>
+  </div>
+
+  <script src="./js/island.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
